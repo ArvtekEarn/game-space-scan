@@ -11,7 +11,7 @@
  "lzma_ratio_same_sample": 0.0281,
  "lzx_sample_mb": 116.0,
  "lzx_sample_games": 7,
- "lzx_seconds": 3.6,
+ "lzx_seconds": 3.5,
  "categories": {
   "shader": {
    "safe_gb": 0.1,
@@ -227,5 +227,5 @@
    "free_gb": 219.47
   }
  },
- "scan_seconds": 4.3
+ "scan_seconds": 4.1
 }

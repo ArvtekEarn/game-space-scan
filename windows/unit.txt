@@ -20,6 +20,6 @@ test_comments_bom_case (test_scan.TestVdf.test_comments_bom_case) ... ok
 test_new_and_old_libraryfolders (test_scan.TestVdf.test_new_and_old_libraryfolders) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 6.905s
+Ran 18 tests in 12.778s
 
 OK
