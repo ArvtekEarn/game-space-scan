@@ -37,7 +37,7 @@ def plan(games, budget):
         share = int(budget * size / total)
         if share < MIN_SLICE:
             continue
-        n = max(1, min(16, len(files), share // MIN_SLICE))
+        n = max(1, min(64, len(files), share // MIN_SLICE))
         step = size / n
         picks, acc, k = [], 0, 0
         for p, s in files:
