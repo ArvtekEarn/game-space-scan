@@ -1,1 +1,1 @@
-LZX-REAL {'lzx_measured_ratio': 0.367, 'lzma_ratio_same_sample': 0.3616, 'lzx_sample_mb': 53.2, 'lzx_estimate_gb': 0.25, 'compression_estimate_gb': 0.23, 'installed_games_gb': 0.4, 'lzx_seconds': 7.1, 'lzx_error': None}
+LZX-REAL {'lzx_measured_ratio': 0.3707, 'lzma_ratio_same_sample': 0.3707, 'lzx_sample_mb': 109.2, 'lzx_estimate_gb': 0.25, 'compression_estimate_gb': 0.23, 'installed_games_gb': 0.4, 'lzx_seconds': 10.7, 'lzx_error': None}
