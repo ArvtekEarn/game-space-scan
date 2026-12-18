@@ -1,0 +1,87 @@
+# Unit tests, then a scan of a seeded fake gaming PC, then the one-file exe built and run on the fake tree
+# and (read-only) on the runner itself. The org bot token can't read Actions results, so the job publishes
+# its outcome to the ci-results branch and the exe to the "scan-latest" pre-release.
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        shell: bash
+        run: python -m unittest discover -s tests -v 2>&1 | tee unit.txt; exit ${PIPESTATUS[0]}
+      - name: Seed a fake gaming PC and scan it
+        shell: bash
+        run: |
+          python tests/fake_tree.py "$RUNNER_TEMP/fake"
+          python tools/ci_check.py "$RUNNER_TEMP/fake" | tee check.txt
+      - name: Build GameSpaceScan.exe
+        shell: bash
+        run: |
+          python -m pip install -q pyinstaller==6.*
+          pyinstaller --onefile --console --name GameSpaceScan --distpath dist gsr_main.py
+          ls -l dist
+      - name: Run the exe on the fake PC
+        shell: bash
+        run: |
+          mkdir -p out-fake
+          ./dist/GameSpaceScan.exe --root "$RUNNER_TEMP/fake" --out out-fake --no-open --no-pause
+          python tools/ci_check.py "$RUNNER_TEMP/fake" out-fake/gsr-result.json | tee -a check.txt
+      - name: Run the exe on this runner (real Windows, read-only)
+        shell: bash
+        run: |
+          mkdir -p out-real
+          ./dist/GameSpaceScan.exe --out out-real --no-open --no-pause | tee out-real/console.txt
+          cp out-real/gsr-result.json runner-result.json; cp out-fake/gsr-result.json fake-result.json
+          python -c "import json;d=json.load(open('out-real/gsr-result.json'));print('runner:',d['reclaimable_safe_gb'],'GB safe', d['launchers'])"
+      - name: LZX vs LZMA on real Windows files (temp copies only)
+        shell: bash
+        run: |
+          python tools/ci_lzx_real.py "$RUNNER_TEMP/real" 400
+          mkdir -p out-lzx
+          ./dist/GameSpaceScan.exe --root "$RUNNER_TEMP/real" --out out-lzx --no-open --no-pause > out-lzx/console.txt
+          python -c "import json;d=json.load(open('out-lzx/gsr-result.json'));print('LZX-REAL', {k:d.get(k) for k in ('lzx_measured_ratio','lzma_ratio_same_sample','lzx_sample_mb','lzx_estimate_gb','compression_estimate_gb','installed_games_gb','lzx_seconds','lzx_error')})" | tee lzx-real.txt
+          python -c "import json;d=json.load(open('out-lzx/gsr-result.json'));assert d['lzx_measured_ratio'] and 0<d['lzx_measured_ratio']<1, d"
+          ls "$RUNNER_TEMP" | grep -c gsr-lzx && exit 1 || echo "no temp copies left"
+      - name: Publish a release for a v* tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/GameSpaceScan.exe GameSpaceScan.exe
+          sha256sum GameSpaceScan.exe | tee GameSpaceScan.exe.sha256
+          h=$(cut -d' ' -f1 GameSpaceScan.exe.sha256)
+          { cat RELEASE_NOTES.md; echo; echo "sha256 of GameSpaceScan.exe: \`$h\`"; echo; echo "Built by GitHub Actions from commit ${GITHUB_SHA::7}."; } > notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Game Space Scan $GITHUB_REF_NAME" --notes-file notes.md
+          gh release upload "$GITHUB_REF_NAME" GameSpaceScan.exe GameSpaceScan.exe.sha256 --clobber
+      - name: Publish the exe as pre-release scan-latest
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/GameSpaceScan.exe GameSpaceScan.exe
+          sha256sum GameSpaceScan.exe | tee GameSpaceScan.exe.sha256
+          gh release view scan-latest >/dev/null 2>&1 || gh release create scan-latest --prerelease --title "Scan build (latest main)" --notes "Built by CI from main. Read-only scanner, unsigned."
+          gh release upload scan-latest GameSpaceScan.exe GameSpaceScan.exe.sha256 --clobber
+          gh release edit scan-latest --notes "Built by CI from ${GITHUB_SHA::7}. Read-only scanner, unsigned. sha256: $(cut -d' ' -f1 GameSpaceScan.exe.sha256)"
+      - name: Publish result
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash tools/ci_publish.sh windows "${{ job.status }}" unit.txt check.txt runner-result.json out-real/console.txt fake-result.json lzx-real.txt GameSpaceScan.exe.sha256
