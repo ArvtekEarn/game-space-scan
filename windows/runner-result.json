@@ -1,0 +1,88 @@
+{
+ "tool": "game-space-reclaimer",
+ "version": "0.1.1",
+ "windows": "Windows-2025Server-10.0.26100-SP0",
+ "reclaimable_safe_gb": 0.0,
+ "reclaimable_safe_without_shader_gb": 0.0,
+ "needs_check_gb": 0.0,
+ "compression_estimate_gb": 0.0,
+ "lzx_measured_ratio": null,
+ "lzx_estimate_gb": null,
+ "categories": {
+  "shader": {
+   "safe_gb": 0.0,
+   "check_gb": 0.0,
+   "items": 1
+  },
+  "redist": {
+   "safe_gb": 0.0,
+   "check_gb": 0.0,
+   "items": 0
+  },
+  "leftover": {
+   "safe_gb": 0.0,
+   "check_gb": 0.0,
+   "items": 0
+  },
+  "cache": {
+   "safe_gb": 0.0,
+   "check_gb": 0.0,
+   "items": 0
+  }
+ },
+ "top_items": {
+  "shader": [
+   {
+    "what": "DirectX shader cache (Windows)",
+    "gb": 0.0,
+    "safe": true,
+    "launcher": ""
+   }
+  ],
+  "redist": [],
+  "leftover": [],
+  "cache": []
+ },
+ "launchers": {
+  "Steam": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  },
+  "Epic Games": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  },
+  "GOG": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  },
+  "EA app": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  },
+  "Ubisoft Connect": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  },
+  "Battle.net": {
+   "found": false,
+   "games": 0,
+   "libraries": 0
+  }
+ },
+ "installed_games_found": 0,
+ "installed_games_gb": 0.0,
+ "already_compressed_gb": 0.0,
+ "drives": {
+  "C:": {
+   "total_gb": 149.89,
+   "free_gb": 25.27
+  }
+ },
+ "scan_seconds": 0.0
+}

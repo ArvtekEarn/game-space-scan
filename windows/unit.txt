@@ -1,0 +1,25 @@
+test_installed_games_of_other_launchers_not_leftovers (test_scan.TestCrossLauncherLeftovers.test_installed_games_of_other_launchers_not_leftovers) ... ok
+test_lost_epic_game_labelled_epic (test_scan.TestCrossLauncherLeftovers.test_lost_epic_game_labelled_epic) ... ok
+test_real_leftover_still_found (test_scan.TestCrossLauncherLeftovers.test_real_leftover_still_found) ... ok
+test_nothing_installed (test_scan.TestEmptyPc.test_nothing_installed) ... ok
+test_measure_with_fake_compactor_cleans_up (test_scan.TestLzx.test_measure_with_fake_compactor_cleans_up) ... ok
+test_plan_budget_and_weights (test_scan.TestLzx.test_plan_budget_and_weights) ... ok
+test_real_lzx_on_windows (test_scan.TestLzx.test_real_lzx_on_windows) ... 
+LZX-RUNNER fake game: lzx ratio 0.2909, lzma ratio 0.2862, sample 15335424 B
+ok
+test_strips (test_scan.TestSanitizer.test_strips) ... ok
+test_category_totals_exact (test_scan.TestScan.test_category_totals_exact) ... ok
+test_compression_estimate (test_scan.TestScan.test_compression_estimate) ... ok
+test_installed_games_never_listed (test_scan.TestScan.test_installed_games_never_listed) ... ok
+test_json_has_no_user_or_paths (test_scan.TestScan.test_json_has_no_user_or_paths) ... ok
+test_launchers_found (test_scan.TestScan.test_launchers_found) ... ok
+test_no_double_count (test_scan.TestScan.test_no_double_count) ... ok
+test_read_only (test_scan.TestScan.test_read_only) ... ok
+test_reports_written_and_sanitized (test_scan.TestScan.test_reports_written_and_sanitized) ... ok
+test_comments_bom_case (test_scan.TestVdf.test_comments_bom_case) ... ok
+test_new_and_old_libraryfolders (test_scan.TestVdf.test_new_and_old_libraryfolders) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 11.006s
+
+OK

@@ -1,0 +1,23 @@
+Game Space Reclaimer 0.1.1: read-only scan, your files will not be changed. This takes 1-5 minutes...
+(To measure compression it copies a small sample, max 200 MB, to your TEMP folder, compresses the copies and deletes them.)
+
+Game Space Reclaimer 0.1.1 - read-only scan (nothing was deleted or changed)
+
+  Safe to reclaim now:             0.0 GB
+    of which shader caches:        0.0 GB  (games rebuild these over time)
+  Worth a look (check first):      0.0 GB
+  Compression estimate:            0.0 GB  (rough, LZMA stand-in; if your 0 GB of games were compressed)
+
+Launchers: none found
+
+== Shader caches (rebuilt by games over time): 0.0 GB safe, 0.0 GB to check
+     0.00 GB  safe   DirectX shader cache (Windows)
+                    %USERPROFILE%\AppData\Local\D3DSCache
+
+Scan took 0.0 s.
+
+Reports written:
+  out-real\GameSpaceReport.txt
+  out-real\GameSpaceReport.html
+  out-real\gsr-result.json
+Send back the file gsr-result.json (or the box at the top of the HTML report).

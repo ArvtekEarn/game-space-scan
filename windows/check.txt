@@ -1,0 +1,2 @@
+python scan bytes: {"shader": {"safe": 104857600, "check": 0}, "redist": {"safe": 73400320, "check": 9437184}, "leftover": {"safe": 75497472, "check": 32505856}, "cache": {"safe": 51380224, "check": 10485760}}
+exe result: {"shader": {"safe_gb": 0.1, "check_gb": 0.0, "items": 5}, "redist": {"safe_gb": 0.07, "check_gb": 0.01, "items": 4}, "leftover": {"safe_gb": 0.07, "check_gb": 0.03, "items": 7}, "cache": {"safe_gb": 0.05, "check_gb": 0.01, "items": 7}}
